@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Simple Form</title>
+    <link rel="icon" type="image/png" href="favicon.png">
+
+    <style>
+        body {
+            background-image: url("hero-banner.jpg");
+            background-repeat: no-repeat;
+            background-position: center center;
+            background-size: cover;
+            background-attachment: fixed;
+        }
+        h2 {
+            color: aliceblue;
+        }
+
+        .form {
+            width: 300px;
+            margin: 8px auto;
+            padding: 50px;
+            background-color: rgba(82, 82, 82, 0.8);
+            border-radius: 10px;
+        }
+
+        input {
+            width: 93%;
+            padding: 10px;
+            margin: 8px auto;
+            border: 1px solid #6d6d6d;
+            border-radius: 5px;
+        }
+
+        select {
+            width: 100%;
+            padding: 10px;
+            margin: 8px auto;
+            border: 1px solid #6d6d6d;
+            border-radius: 5px;
+        }
+
+        button {
+            width: 100%;
+            padding: 10px;
+            background-color: rgb(153, 0, 255);
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background-color: darkblue;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="form">
+
+        <img src="Ahjinlogo.jpg" alt="ahjinlogo"
+             style="width: 300px; height: auto;">
+
+        <!-- Intercept form submission using onsubmit -->
+        <form onsubmit="submitForm(event)">
+            <h2 style="text-align: center;">
+                WELCOME TO AJIN GUILD
+            </h2>
+            <input type="text" id="name"
+                   placeholder="Enter your Username" required>
+
+            <input type="email" id="email"
+                   placeholder="Enter your email" required>
+
+            <input type="password" id="user-password"
+                   placeholder="Enter password" required>
+
+            <select id="class" required>
+                <option value="">Select your class</option>
+                <option>Fighter</option>
+                <option>Brawler</option>
+                <option>Mage</option>
+                <option>Healer</option>
+                <option>Assassin</option>
+                <option>Tank</option>
+            </select>
+            <button type="submit">Submit</button>
+        </form>
+
+    </div>
+
+    <script>
+    function submitForm(event) {
+        event.preventDefault(); 
+
+        let name = document.getElementById("name").value;
+        let playerClass = document.getElementById("class").value;
+        let result = window.confirm("Welcome to the AJIN Guild, " + name +
+            "\nClass: " + playerClass + "\n" +"You will now be redirected to the home page");
+       
+ if (result){
+    alert("You will now proceed")
+ } else {
+    alert("You will stay")
+ }
+
+        window.location.href = "hello.html";
+    }
+</script>
+</body>
+</html>

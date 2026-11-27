@@ -1,0 +1,651 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GUILD HOME PAGE</title>
+
+    <link rel="icon" type="image/png" href="favicon.png">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Georgia, 'Times New Roman', Times, serif;
+            background-image: url("gif.gif");
+            background-repeat: no-repeat;
+            background-position: center;
+            background-size: cover;
+            background-attachment: fixed;
+            color: white;
+        }
+
+        /* Header */
+
+        header {
+            background: rgb(187, 115, 255);
+             padding: 15px 25px;
+            position: sticky;
+            top: 0;
+            z-index: 1000
+        }
+
+        header h1 {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        /* Navigation */
+
+        .nav {
+            display: flex;
+            list-style: none;
+            background: rgb(56, 56, 56);
+
+            position: sticky;
+            top: 90px;
+            z-index: 999;
+        }
+
+        .nav li a {
+            display: block;
+            color: white;
+            padding: 15px 20px;
+            text-decoration: none;
+            transition: .3s;
+        }
+
+        .nav li a:hover {
+            background: rgb(167, 167, 167);
+            color: black;
+        }
+
+        /* Main Content */
+
+        .flex-container {
+            display: flex;
+            gap: 20px;
+            padding: 30px;
+        }
+
+        .flex-container div {
+            flex: 1;
+            background: rgba(0, 0, 0, .55);
+            padding: 20px;
+            border-radius: 10px;
+        }
+
+        .flex-container h3 {
+            margin-bottom: 15px;
+        }
+
+        /* Grid */
+
+        .grid-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            padding: 30px;
+        }
+
+        .grid-box {
+            background: rgb(187, 115, 255);
+            padding: 80px;
+            text-align: center;
+            border-radius: 10px;
+            font-size: 22px;
+            font-weight: bold;
+        }
+
+        /* Footer */
+
+        footer {
+          background-color: rgb(187, 115, 255); 
+          padding: 4px; 
+          text-align: center; 
+          bottom: 0; 
+          width: 100%; 
+          position: fixed;
+        }
+
+        /* Responsive */
+
+        @media (max-width:600px) {
+
+            .flex-container {
+                flex-direction: column;
+            }
+
+            .nav {
+                flex-direction: column;
+            }
+
+            .nav li a {
+                text-align: center;
+            }
+        }
+
+        html{
+    scroll-behavior:smooth;
+}
+
+.section {
+    min-height: 100vh;
+    padding: 80px 40px;
+    scroll-margin-top: 50px; 
+}
+
+.section h2{
+    text-align:center;
+    margin-bottom:40px;
+    font-size:40px;
+}
+
+.flex-container{
+    display:flex;
+    gap:20px;
+}
+
+.flex-container div{
+    flex:1;
+    background:rgba(0,0,0,.55);
+    padding:25px;
+    border-radius:10px;
+}
+
+.grid-container{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+    gap:25px;
+}
+
+.grid-box{
+    background:rgb(187,115,255);
+    padding:120px 20px;   /* Bigger boxes */
+    border-radius:10px;
+    text-align:center;
+    font-size:24px;
+    font-weight:bold;
+}
+
+@media (max-width:600px){
+
+    .flex-container{
+        flex-direction:column;
+    }
+
+    .nav{
+        flex-direction:column;
+    }
+
+}
+
+/* Mission Links */
+.mission-link{
+    text-decoration:none;
+    color:white;
+}
+
+/* Flip Card */
+.flip-card{
+    width:100%;
+    height:300px;
+    perspective:1000px;
+}
+
+.flip-card-inner{
+    position:relative;
+    width:100%;
+    height:100%;
+    transition:transform .8s;
+    transform-style:preserve-3d;
+}
+
+.mission-link:hover .flip-card-inner{
+    transform:rotateY(180deg);
+}
+
+.flip-front,
+.flip-back{
+    position:absolute;
+    width:100%;
+    height:100%;
+    border-radius:12px;
+
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    text-align:center;
+
+    backface-visibility:hidden;
+}
+
+/* Front */
+.flip-front{
+    background:linear-gradient(135deg,rgb(187,115,255),rgb(132,70,255));
+    box-shadow:0 10px 20px rgba(0,0,0,.35);
+    font-size:28px;
+}
+
+/* Back */
+.flip-back{
+    background:linear-gradient(135deg,#4527a0,#6a1b9a);
+    transform:rotateY(180deg);
+    padding:20px;
+}
+
+.flip-back h3{
+    margin-bottom:10px;
+    font-size:28px;
+}
+
+.flip-back p{
+    font-size:18px;
+    margin-bottom:15px;
+}
+
+.flip-back small{
+    background:white;
+    color:#6a1b9a;
+    padding:8px 18px;
+    border-radius:20px;
+    font-weight:bold;
+}
+
+/* Hover animation */
+.flip-card:hover{
+    transform:translateY(-10px);
+    transition:.3s;
+}
+
+/* Grid */
+.grid-container{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+    gap:30px;
+}
+
+/* STORE */
+
+.store-item{
+    margin:25px auto;
+    max-width:900px;
+}
+
+.store-item input{
+    display:none;
+}
+
+.store-title{
+    display:block;
+    background:rgb(187,115,255);
+    color:white;
+    padding:20px;
+    font-size:24px;
+    border-radius:10px;
+    cursor:pointer;
+    transition:.3s;
+}
+
+.store-title:hover{
+    background:rgb(150,80,255);
+}
+
+/* Hidden by default */
+
+.store-content{
+    max-height:0;
+    overflow:hidden;
+
+    display:flex;
+    gap:25px;
+    align-items:center;
+
+    background:rgba(0,0,0,.55);
+
+    transition:max-height .6s ease,
+               padding .6s ease;
+
+    border-radius:0 0 10px 10px;
+}
+
+.store-item input:checked ~ .store-content{
+    max-height:500px;
+    padding:25px;
+}
+
+.store-content img{
+    width:220px;
+    border-radius:10px;
+}
+
+.store-info{
+    color:white;
+}
+
+.store-info h3{
+    margin-bottom:10px;
+    font-size:30px;
+}
+
+.store-info p{
+    margin-bottom:15px;
+    line-height:1.6;
+}
+
+.store-info button{
+    background:rgb(187,115,255);
+    color:white;
+    border:none;
+    padding:12px 25px;
+    border-radius:8px;
+    cursor:pointer;
+    font-size:18px;
+    transition:.3s;
+}
+
+.store-info button:hover{
+    background:rgb(120,50,230);
+}
+    </style>
+</head>
+
+<body>
+
+  <!-- HEADER -->
+  <header>
+      <h1>
+          <img src="logo.png" width="60" height="60" alt="Logo">
+          AJIN GUILD
+      </h1>
+  </header>
+
+  <!-- NAVIGATION -->
+  <ul class="nav">
+      <li><a href="#home">Home</a></li>
+      <li><a href="#missions">Missions</a></li>
+      <li><a href="#store">Store</a></li>
+      <li><a href="#about">About</a></li>
+  </ul>
+
+  <!-- HOME -->
+  <section id="home" class="section">
+
+      <h2>Welcome to AJIN Guild</h2>
+
+      <div class="flex-container">
+
+          <div>
+              <h3>Left Side Content</h3>
+              <p>
+                  Lorem ipsum dolor sit amet, consectetur adipisicing elit.
+                  Lorem ipsum dolor sit amet, consectetur adipisicing elit.
+              </p>
+          </div>
+
+          <div>
+              <h3>Main Content</h3>
+
+              <p>
+                  This is where your announcements, news, and featured
+                  information can go.
+              </p>
+
+              <p>
+                  Add images, buttons, or anything you like here.
+              </p>
+          </div>
+
+          <div>
+              <h3>Right Side Content</h3>
+              <p>
+                  Extra information, events, or player rankings.
+              </p>
+          </div>
+
+      </div>
+
+  </section>
+
+  <section id="missions" class="section">
+
+    <h2>Guild Missions</h2>
+
+    <div class="grid-container">
+
+        <!-- Mission 1 -->
+        <a href="mission1.html" class="mission-link">
+            <div class="flip-card">
+
+                <div class="flip-card-inner">
+
+                    <div class="flip-front">
+                        <h3>A Rank Gate</h3>
+                    </div>
+
+                    <div class="flip-back">
+                        <div>
+                            <h3>Goblin Hunt</h3>
+                            <p>Defeat 10 Goblins</p>
+                            <small>Click to Start</small>
+                        </div>
+                    </div>
+
+                </div>
+
+            </div>
+        </a>
+
+        <!-- Mission 2 -->
+        <a href="mission2.html" class="mission-link">
+            <div class="flip-card">
+
+                <div class="flip-card-inner">
+
+                    <div class="flip-front">
+                        <h3>Mission 2</h3>
+                    </div>
+
+                    <div class="flip-back">
+                        <div>
+                            <h3>B Rank Gate Escort</h3>
+                            <p>Protect Miners</p>
+                            <small>Click to Start</small>
+                        </div>
+                    </div>
+
+                </div>
+
+            </div>
+        </a>
+
+        <!-- Mission 3 -->
+        <a href="mission3.html" class="mission-link">
+            <div class="flip-card">
+
+                <div class="flip-card-inner">
+
+                    <div class="flip-front">
+                        <h3>Mission 3</h3>
+                    </div>
+
+                    <div class="flip-back">
+                        <div>
+                            <h3>Treasure Cave</h3>
+                            <p>Collect the Ancient Relic</p>
+                            <small>Click to Start</small>
+                        </div>
+                    </div>
+
+                </div>
+
+            </div>
+        </a>
+
+        <!-- Mission 4 -->
+        <a href="mission4.html" class="mission-link">
+            <div class="flip-card">
+
+                <div class="flip-card-inner">
+
+                    <div class="flip-front">
+                        <h3>Mission 4</h3>
+                    </div>
+
+                    <div class="flip-back">
+                        <div>
+                            <h3>Dragon Raid</h3>
+                            <p>Defeat the Dragon Boss</p>
+                            <small>Click to Start</small>
+                        </div>
+                    </div>
+
+                </div>
+
+            </div>
+        </a>
+
+    </div>
+
+</section>
+
+  <!-- STORE -->
+  <!-- STORE -->
+<section id="store" class="section">
+
+  <h2>Guild Store</h2>
+
+  <div class="store-item">
+
+      <input type="checkbox" id="weapon">
+
+      <label for="weapon" class="store-title">
+          ⚔️ Kamish Daggers
+      </label>
+
+      <div class="store-content">
+
+          <img src="sword.png" alt="Dragon Slayer Sword">
+
+          <div class="store-info">
+              <h3>Kamish Daggers</h3>
+              <p>
+                  A pair of legendary Daggers forged from the scales
+                  of Kamish the dragon of the apocalypes. 
+              </p>
+
+              <h4>Price: 150,000,000 Gold</h4>
+
+              <button>Purchase</button>
+          </div>
+
+      </div>
+
+  </div>
+
+  <div class="store-item">
+
+      <input type="checkbox" id="armor">
+
+      <label for="armor" class="store-title">
+          🛡️ Helmet of the Fallen
+      </label>
+
+      <div class="store-content">
+
+          <img src="armor.png" alt="Guardian Armor">
+
+          <div class="store-info">
+              <h3>Helmet of the Fallen</h3>
+
+              <p>
+                  A Piece of armor Worn by the fallen red knight
+                  igris.
+              </p>
+
+              <h4>Price: 20,000,000 Gold</h4>
+
+              <button>Purchase</button>
+
+          </div>
+
+      </div>
+
+  </div>
+
+  <div class="store-item">
+
+    <input type="checkbox" id="artifact">
+
+    <label for="artifact" class="store-title">
+        💍 Ring of The Demon Monarch
+    </label>
+
+    <div class="store-content">
+
+        <img src="artifact.png" alt="Ring of The Demon Monarch">
+
+        <div class="store-info">
+            <h3>Ring of The Demon Monarch</h3>
+
+            <p>
+                An artifact imbued with the essence of the Monarch of Demons.
+            </p>
+
+            <h4>Price: 2,000,000 Gold</h4>
+
+            <button>Purchase</button>
+
+        </div>
+
+    </div>
+
+</div>
+
+</section>
+
+  <!-- ABOUT -->
+  <section id="about" class="section">
+
+      <h2>About AJIN Guild</h2>
+
+      <div class="flex-container">
+
+          <div>
+              <h3>History</h3>
+              <p>
+                  AJIN Guild was founded to unite players and complete
+                  missions together.
+              </p>
+          </div>
+
+          <div>
+              <h3>Vision</h3>
+              <p>
+                  Become the strongest guild through teamwork and strategy.
+              </p>
+          </div>
+
+          <div>
+              <h3>Contact</h3>
+              <p>
+                  Discord • Facebook • Email
+              </p>
+          </div>
+
+      </div>
+
+  </section>
+
+  <footer>
+      <p>&copy; 2026 AJIN GUILD. All Rights Reserved.</p>
+  </footer>
+
+</body>
+</html>
